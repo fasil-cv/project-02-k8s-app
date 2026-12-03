@@ -6,7 +6,10 @@ Kubernetes project application deploy E2E
 
 📁 Project Structure
 ```
-application/
+manifest            : resource manifest
+helm                : helm 
+kubeadm-config.yaml : cluster configuration
+docker/             : docker build
 ├── Dockerfile
 ├── nginx.conf
 └── supervisord.conf
