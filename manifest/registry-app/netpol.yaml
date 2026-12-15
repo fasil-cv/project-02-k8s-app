@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: default-deny-ingress
-  namespace: project-02-k8s-app
+  namespace: registry
 spec:
   podSelector: {}
   policyTypes:
@@ -15,7 +15,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-ingress-to-registry
-  namespace: project-02-k8s-app
+  namespace: registry
 spec:
   podSelector:
     matchLabels:
@@ -39,7 +39,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-web-to-mysql
-  namespace: project-02-k8s-app
+  namespace: registry
 spec:
   podSelector:
     matchLabels:
@@ -50,7 +50,7 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
-          kubernetes.io/metadata.name: project-02-k8s-app
+          kubernetes.io/metadata.name: registry
       podSelector:
         matchLabels:
           role: web
