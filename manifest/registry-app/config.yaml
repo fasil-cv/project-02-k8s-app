@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: db-config
-  namespace: project-02-k8s-app
+  namespace: registry
 data:
   DATABASE_HOST: "db-registry-0.mysql-service"
   DATABASE_NAME: "lab-db"
@@ -12,7 +12,7 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: db-secret
-  namespace: project-02-k8s-app
+  namespace: registry
 type: Opaque
 stringData:
   DATABASE_PASSWORD: "password123"
@@ -22,7 +22,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: db-init-script
-  namespace: project-02-k8s-app
+  namespace: registry
 data:
   init.sql: |
     -- 1. Create the database if it doesn't exist

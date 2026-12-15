@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    env: test
+  name: test
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    env: app
+  name: registry

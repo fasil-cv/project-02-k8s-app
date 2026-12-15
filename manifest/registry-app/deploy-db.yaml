@@ -6,7 +6,7 @@ metadata:
     role: database
     tier: backend
   name: mysql-service
-  namespace: project-02-k8s-app
+  namespace: registry
 spec:
   clusterIP: None
   ports:
@@ -24,7 +24,7 @@ metadata:
     role: database
     tier: backend
   name: db-registry
-  namespace: project-02-k8s-app
+  namespace: registry
 spec:
   serviceName: "mysql-service"
   replicas: 2

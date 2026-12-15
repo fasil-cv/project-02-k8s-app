@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: registry-quota
+  namespace: registry
+spec:
+  hard:
+    cpu: "1"
+    memory: 2G
+
