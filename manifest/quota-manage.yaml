@@ -5,7 +5,24 @@ metadata:
   namespace: registry
 spec:
   hard:
-    requests.cpu: 2
-    requests.memory: 8
-    limits.cpu: 4
-    limits.memory: 16
+    limits.cpu: "2"
+    limits.memory: "2Gi"
+    requests.cpu: "1"
+    requests.memory: "1Gi"
+---
+# default limit-range along with quota, if limit is not added in deploy/pod
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: registry-limit-default
+  namespace: registry
+spec:
+  limits:
+  - default: # this section defines default limits
+      cpu: 500m
+      memory: "500Mi"
+    defaultRequest: # this section defines default requests
+      cpu: 500m
+      memory: "500Mi"
+    type: Container
+
