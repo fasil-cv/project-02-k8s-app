@@ -10,7 +10,7 @@ spec:
 
 
 ---
-# Allow trafic from ingress to application 
+# Allow trafic from ingress to application - from public 
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -33,6 +33,46 @@ spec:
       ports:
         - protocol: TCP
           port: 80
+---
+# Allow trafic from Gateway-API to application - from public
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-gatewayapi-to-registry
+  namespace: registry
+spec:
+  podSelector:
+    matchLabels:
+      role: web
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/managed-by: ngf-nginx
+              gateway.networking.k8s.io/gateway-name: registry-gateway
+      ports:
+        - protocol: TCP
+          port: 80
+---
+#External to gateway
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-external-to-gateway
+  namespace: registry
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/managed-by: ngf-nginx
+      gateway.networking.k8s.io/gateway-name: registry-gateway
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 443
 ---
 # Allow for web to db of readiness probe
 apiVersion: networking.k8s.io/v1
